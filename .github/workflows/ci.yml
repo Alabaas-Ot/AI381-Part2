@@ -34,3 +34,6 @@ jobs:
 
       - name: Run tests
         run: pytest -q
+
+      - name: Validate Golden Set
+        run: python evaluation/scripts/run_golden_set.py

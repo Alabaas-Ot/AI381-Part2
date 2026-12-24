@@ -37,3 +37,63 @@ jobs:
 
       - name: Validate Golden Set
         run: python evaluation/scripts/run_golden_set.py
+
+  part1-regression:
+    name: Part 1 Golden Set Regression
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Part 2 repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Part 1 repository
+        uses: actions/checkout@v4
+        with:
+          repository: Alabaas-Ot/customer-churn-mlops
+          ref: 73a5d463dfea6cd8a405f7ae2df20532653c1dda
+          path: part1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Part 1 API dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn "pydantic>=2,<3" pandas scikit-learn==1.9.1 joblib
+
+      - name: Start Part 1 API
+        run: |
+          cd part1
+          nohup python -m uvicorn src.api.main:app \
+            --host 127.0.0.1 --port 8002 \
+            > /tmp/part1-api.log 2>&1 &
+          cd ..
+
+      - name: Wait for Part 1 API
+        run: |
+          python - <<'PY'
+          import time
+          import urllib.error
+          import urllib.request
+
+          url = "http://127.0.0.1:8002/health"
+
+          for attempt in range(60):
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      if response.status == 200:
+                          print("Part 1 API is healthy.")
+                          break
+              except (urllib.error.URLError, TimeoutError):
+                  time.sleep(2)
+          else:
+              print("Part 1 API did not become healthy.")
+              raise SystemExit(1)
+          PY
+
+      - name: Run Part 1 Golden Regression Gate
+        run: |
+          python evaluation/scripts/run_part1_golden_regression.py \
+            --base-url http://127.0.0.1:8002

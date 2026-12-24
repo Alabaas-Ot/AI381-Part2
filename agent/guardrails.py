@@ -6,7 +6,7 @@ from agent.schemas import GuardrailResult
 
 PII_PATTERNS = [
     r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
-    r"(?<![\w.])\+?(?:\d[ .()-]?){9,14}\d(?![\w.])",
+    r"(?<!\w)\+?(?:\d[\s().-]*){8,15}(?!\w)",
 ]
 
 INJECTION_PATTERNS = [

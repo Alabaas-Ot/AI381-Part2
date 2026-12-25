@@ -10,6 +10,9 @@
 
 ## التشغيل والربط مع الـ Agent
 - تطبيق الملفات من k8s/ollama/
-- سحب الموديل عبر scripts/ollama/pull-and-verify.ps1
-- عنوان الخدمة داخل الكلاستر: http://ollama:11434
+- سحب الموديل والتحقق عبر scripts/ollama/pull-and-verify.ps1
+- متغير البيئة المقترح للـ Agent: OLLAMA_BASE_URL=http://ollama:11434
 - التحقق من الجاهزية: GET /api/tags و POST /api/generate
+
+## اختبار التوليد (POST /api/generate)
+kubectl run agent-gen-test --rm -i --tty --image=curlimages/curl --restart=Never -n default -- -X POST http://ollama:11434/api/generate -H "Content-Type: application/json" -d '{\"model\":\"llama3.2:3b\",\"prompt\":\"Say ok\",\"stream\":false}'

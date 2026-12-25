@@ -1,0 +1,21 @@
+groups:
+  - name: ai381-observability-alerts
+    rules:
+      - alert: OpenTelemetryCollectorDown
+        expr: up{job="otel-collector"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "OpenTelemetry Collector is down"
+          description: "Prometheus cannot scrape the OpenTelemetry Collector."
+
+      - alert: OpenTelemetryQueueFilling
+        expr: otelcol_exporter_queue_size{data_type="traces"} / otelcol_exporter_queue_capacity{data_type="traces"} > 0.8
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Trace export queue is filling"
+          description: "More than 80% of the trace export queue capacity is being used."
+

@@ -29,11 +29,11 @@ spec:
               value: "30m"
           resources:
             requests:
-              cpu: "2"
-              memory: "6Gi"
+              cpu: "1"
+              memory: "2Gi"
             limits:
-              cpu: "4"
-              memory: "12Gi"
+              cpu: "2"
+              memory: "5Gi"
           volumeMounts:
             - name: ollama-data
               mountPath: /root/.ollama

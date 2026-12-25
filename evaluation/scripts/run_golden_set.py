@@ -238,7 +238,7 @@ def main():
     )
     parser.add_argument(
         "--base-url",
-        default="http://127.0.0.1:8010",
+        default="http://127.0.0.1:8001",
         help="Agent API base URL.",
     )
     args = parser.parse_args()

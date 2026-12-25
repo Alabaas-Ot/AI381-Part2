@@ -1,4 +1,4 @@
-﻿apiVersion: argoproj.io/v1alpha1
+apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: ollama-llm
@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Alabaas-Ot/customer-churn-mlops.git
+    repoURL: https://github.com/Alabaas-Ot/AI381-Part2.git
     targetRevision: main
     path: k8s/ollama
   destination:

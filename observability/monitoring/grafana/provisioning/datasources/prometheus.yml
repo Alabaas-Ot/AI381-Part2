@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: bg8d3exjbs1z4f
+    type: prometheus
+    access: proxy
+    url: http://ai381-prometheus:9090
+    isDefault: true
+    editable: true

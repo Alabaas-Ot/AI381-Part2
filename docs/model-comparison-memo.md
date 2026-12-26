@@ -77,3 +77,39 @@ Qwen 2.5 3B is the currently deployed local LLM for this project. The existing e
 
 A quantitative comparison between different LLMs remains future work because only one model is currently available and no second-model benchmark has been conducted.
 
+
+## 9. Available Model Runtime Measurements
+
+The currently available Ollama model is:
+
+| Attribute | Observed Value |
+|---|---|
+| Model | qwen2.5:3b |
+| Model Size | 1.9 GB |
+| Runtime | Ollama |
+| Deployment | Local Docker |
+| Container CPU Snapshot | 0.01% |
+| Container Memory Snapshot | 2.207 GiB |
+| Container Memory Limit | 4 GiB |
+
+These are instantaneous Docker container measurements, not model-only benchmark results.
+
+## 10. Benchmark Status and Reproducibility
+
+A second model was not available in the inspected Ollama environment. Therefore, no two-model performance ranking or cost comparison is reported.
+
+A valid future comparison must use:
+- The same Golden Set of 40 cases.
+- Identical prompts and evaluation settings.
+- The same hardware and runtime conditions.
+- Repeated measurements for response latency.
+- Token usage and resource utilization measurements.
+- The same success, agreement, and guardrail metrics.
+
+The Part 1 churn model and Part 2 LLM Agent are different system components and must not be presented as two competing LLMs.
+
+## 11. Final Assessment
+
+The current evaluation framework documents Agent behavior and its interaction with the Part 1 prediction API. Qwen 2.5 3B is the only locally available LLM confirmed during this inspection.
+
+A quantitative comparison between two LLMs remains pending availability of an approved second model and execution of a controlled benchmark.

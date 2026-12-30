@@ -1,5 +1,5 @@
 ﻿param(
-  [string]$Model = "llama3.2:3b",
+  [string]$Model = "qwen2.5:3b",
   [string]$Namespace = "default"
 )
 

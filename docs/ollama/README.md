@@ -18,12 +18,14 @@
    - `kubectl rollout status` و`kubectl wait --for=condition=Ready`
    - `ollama pull qwen2.5:3b` و`ollama list`
    - `POST /api/generate` (`stream: false`) عبر Pod مؤقت ويتأكد من وجود `response` غير فارغ مع إيقاف فوري عند أي خطأ
-3. متغير البيئة للـ Agent داخل الكلاستر: `OLLAMA_BASE_URL=http://ollama:11434`
+3. مثال مباشر لاختبار `/api/generate` على `qwen2.5:3b`:
+   `curl -sfS -X POST http://ollama:11434/api/generate -H "Content-Type: application/json" -d "{\"model\":\"qwen2.5:3b\",\"prompt\":\"Say ok\",\"stream\":false}"`
+4. متغير البيئة للـ Agent داخل الكلاستر: `OLLAMA_BASE_URL=http://ollama:11434`
 
 ## البديل عند ضغط الذاكرة (Docker Compose بجانب Minikube)
-- إذا تعذّر تشغيل موديل `3B` داخل Minikube بسبب الذاكرة، شغّل Ollama عبر Docker Compose على المضيف/الشبكة المحلية واضبط `OLLAMA_BASE_URL` في الـ Agent ليشير إلى endpoint الحاوية (مثلاً `[http://host.docker.internal:11434](http://host.docker.internal:11434)` أو عنوان الخدمة على الشبكة المشتركة).
+- إذا تعذّر تشغيل موديل `3B` داخل Minikube بسبب الذاكرة، شغّل Ollama عبر Docker Compose على المضيف/الشبكة المحلية واضبط `OLLAMA_BASE_URL` في الـ Agent ليشير إلى endpoint الحاوية (مثلاً `http://host.docker.internal:11434` أو عنوان الخدمة على الشبكة المشتركة).
 
-## سجل آخر تحقق فعلي (حدّثه بعد التشغيل)
-- Pod: `<pod-name>` (`1/1 Running` على `minikube`)
-- Model: `qwen2.5:3b` (ظاهر في `ollama list`)
-- Generate: `VERIFY OK (<pod-name>): <response>`
+## سجل آخر تحقق فعلي
+- Pod: `ollama-56b98b4f6c-vr9tc` (`1/1 Running` على `minikube`، IP `10.244.0.5`)
+- Model: `qwen2.5:3b` (`357c53fb659c`، `1.9 GB`، ظاهر في `ollama list`)
+- Generate: `VERIFY OK (ollama-56b98b4f6c-vr9tc): Ok, I'm ready. How can I assist you today?`

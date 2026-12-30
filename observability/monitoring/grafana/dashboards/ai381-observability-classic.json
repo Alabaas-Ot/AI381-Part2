@@ -120,6 +120,71 @@
           "legendFormat": "__auto"
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "API Health Status",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "bg8d3exjbs1z4f"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "api_probe_success"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "API Health Check Duration",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "bg8d3exjbs1z4f"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "api_probe_duration_seconds",
+          "legendFormat": "Health check duration"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "API Health Check Results",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "bg8d3exjbs1z4f"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (increase(api_probe_checks_total[5m]))",
+          "legendFormat": "{{result}}"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 global:
-  scrape_interval: 15s
+  scrape_interval: 30s
 
 rule_files:
   - "slo-alerts.yml"
@@ -13,3 +13,6 @@ scrape_configs:
     static_configs:
       - targets: ["ai381-otel-collector:8888"]
 
+  - job_name: "api-probe"
+    static_configs:
+      - targets: ["ai381-api-probe:9108"]

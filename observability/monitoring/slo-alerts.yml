@@ -19,3 +19,21 @@ groups:
           summary: "Trace export queue is filling"
           description: "More than 80% of the trace export queue capacity is being used."
 
+
+      - alert: APIHealthProbeDown
+        expr: api_probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API health check is failing"
+          description: "The synthetic health probe cannot reach the API."
+
+      - alert: APIHealthProbeLatencyHigh
+        expr: api_probe_duration_seconds > 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API health probe latency is high"
+          description: "The API health check has exceeded one second."

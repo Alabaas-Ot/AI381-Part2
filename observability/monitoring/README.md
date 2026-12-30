@@ -93,7 +93,7 @@ Expected targets include:
 
 The API Probe and Prometheus targets should report `UP`.
 
-The OpenTelemetry Collector target may report `DOWN` if its container is unavailable or cannot be resolved through Docker DNS. This limitation must be investigated within the LLM/serving integration scope.
+The OpenTelemetry Collector target may report `DOWN` if its container is unavailable or cannot be resolved through Docker DNS. This limitation should be coordinated with the owner of the OpenTelemetry Collector service. No changes to the Collector configuration were made as part of this observability work.
 
 ## 6. Grafana Dashboard
 
@@ -149,20 +149,28 @@ An inactive alert means its expression is not currently triggering. It does not 
 
 ## 8. Runtime Evidence and Current Limitations
 
-Runtime verification confirmed:
+Runtime verification performed on December 30, 2026, confirmed:
 
-- API Probe metrics endpoint is reachable.
-- API Probe successfully checks the API health endpoint.
-- Prometheus successfully scrapes the API Probe.
-- Prometheus successfully scrapes itself.
-- Grafana dashboard loads and displays eight panels.
-- Four SLO alert rules are loaded and evaluated.
+- Prometheus is running and its scrape target is UP.
+- Grafana is running and the observability dashboard loads successfully.
+- The API Probe target is UP and successfully reaches the API health endpoint.
+- The latest API Probe result was successful (`api_probe_success = 1`).
+- The latest observed API health-check duration was approximately 2.7 ms.
+- API Probe counters reported 1,903 successful checks and 4 failed checks.
+- API Health Status, API Health Check Duration, and API Health Check Results panels display graphs and values.
+- All four SLO alert rules are loaded and evaluated.
 
-Current limitation:
+### OpenTelemetry Collector Limitation
 
-The OpenTelemetry Collector target was observed as `DOWN` because Prometheus could not resolve `ai381-otel-collector` through Docker DNS.
+The OpenTelemetry Collector target was observed as DOWN because Prometheus could not resolve `ai381-otel-collector` through Docker DNS:
 
-Consequently, `OpenTelemetryCollectorDown` was observed as firing.
+`lookup ai381-otel-collector on 127.0.0.11:53: no such host`
+
+The `OpenTelemetryCollectorDown` alert was observed as firing.
+
+Consequently, OpenTelemetry Collector Memory, CPU, and queue metrics returned no data during verification. Their existing dashboard queries were retained because the issue is with metric availability, not a confirmed query error.
+
+### Missing Instrumentation
 
 The following metrics were not available in the verified Prometheus metric set:
 
@@ -170,8 +178,13 @@ The following metrics were not available in the verified Prometheus metric set:
 - Model drift metrics.
 - Complete API Golden Signals, including actual request rate, request latency, error rate, and saturation.
 
-These metrics are documented as unavailable rather than represented using fabricated data.
+These metrics remain documented as unavailable rather than represented using fabricated data.
 
+The API Probe provides synthetic health-check evidence only; it does not replace instrumentation for actual API traffic.
+
+### Verification Scope
+
+No Agent, LLM serving, Kubernetes, or OpenTelemetry Collector service configuration was changed as part of this verification.
 ## 9. Important Notes
 
 - Do not modify services owned by other team members when troubleshooting observability.

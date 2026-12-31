@@ -15,10 +15,34 @@ services:
     container_name: ai381-grafana
     ports:
       - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards/ai381-observability-classic.json:/var/lib/grafana/dashboards/ai381-observability.json:ro
     networks:
       - ai381-observability
+
+  api-probe:
+    build:
+      context: ./api-probe
+    container_name: ai381-api-probe
+    restart: unless-stopped
+    ports:
+      - "9108:9108"
+    networks:
+      - ai381-observability
+      - mlops-api
 
 networks:
   ai381-observability:
     external: true
 
+  mlops-api:
+    name: mlops-assignment2_default
+    external: true
+
+volumes:
+  grafana-data:
+    external: true
+    name: grafana-data
